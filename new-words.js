@@ -1,0 +1,13 @@
+'use strict';
+const $=s=>document.querySelector(s),esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const normalize=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let removed=null;
+function render(){const all=Vocabulary.all(),query=normalize($('#word-search').value.trim()),words=all.filter(x=>normalize([x.word,x.pinyin,x.meaning,x.storyTitle].join(' ')).includes(query));
+ $('#word-count').textContent=query?`${words.length} of ${all.length} words`:`${all.length} saved ${all.length===1?'word':'words'}`;
+ $('#saved-words').innerHTML=words.length?words.map(x=>`<article class="saved-word"><div class="saved-word-heading"><div><h2 lang="zh-Hans">${esc(x.word)}</h2><p class="word-pinyin">${esc(x.pinyin)}</p></div><button data-remove="${esc(x.word)}" aria-label="Remove ${esc(x.word)}">Remove</button></div><p class="saved-meaning">${esc(x.meaning)}</p>${x.sentence?`<blockquote lang="zh-Hans">${esc(x.sentence)}</blockquote>`:''}${/^[a-z-]+$/.test(x.storyId||'')?`<a class="saved-source" href="stories.html#story-${esc(x.storyId)}">Read again · <span lang="zh-Hans">${esc(x.storyTitle)}</span></a>`:''}</article>`).join(''):`<div class="empty-notebook"><span lang="zh-Hans">词</span><h2>${query?'No matching words':'Your first word is waiting'}</h2><p>${query?'Try another Chinese word or English meaning.':'Open a story, tap a Chinese word, and choose “Save to New Words”.'}</p><a href="stories.html">Explore stories</a></div>`;
+ document.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{const item=Vocabulary.all().find(x=>x.word===b.dataset.remove);try{Vocabulary.remove(item.word);removed=item;$('#notebook-message').textContent=`Removed ${item.word}.`;$('#undo-remove').hidden=false;render();}catch{$('#notebook-message').textContent='Could not update your saved words.';}});
+}
+$('#undo-remove').onclick=()=>{if(!removed)return;try{Vocabulary.add(removed);$('#notebook-message').textContent=`Restored ${removed.word}.`;removed=null;$('#undo-remove').hidden=true;render();}catch{$('#notebook-message').textContent='Could not restore this word.';}};
+$('#word-search').oninput=render;window.addEventListener('storage',render);
+function theme(dark){document.documentElement.dataset.theme=dark?'dark':'light';$('#notebook-theme').textContent=dark?'Day mode':'Night mode';$('#notebook-theme').setAttribute('aria-pressed',String(dark));try{localStorage.setItem('hanzi-theme',dark?'dark':'light')}catch{}}
+theme(document.documentElement.dataset.theme==='dark');$('#notebook-theme').onclick=()=>theme(document.documentElement.dataset.theme!=='dark');render();

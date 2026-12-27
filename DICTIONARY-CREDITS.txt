@@ -1,0 +1,6 @@
+CC-CEDICT Chinese-English dictionary
+Source: https://www.mdbg.net/chinese/dictionary?page=cedict
+License: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+Converted to JSON, simplified Chinese headwords only. English definitions and numbered pinyin retained.
+Local word segmentation and story-name notes are application features.

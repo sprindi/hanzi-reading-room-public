@@ -1,0 +1,12 @@
+The Gift of the Magi / The Last Leaf
+Original stories: O. Henry (1862–1910), public domain.
+English source transcriptions:
+https://en.wikisource.org/wiki/The_Four_Million/The_Gift_of_the_Magi
+https://en.wikisource.org/wiki/The_Trimmed_Lamp_(1907)/The_Last_Leaf
+Chinese editions in this app: newly written simplified retellings for HSK 3 practice, retaining the original plots. They are not the Du Chinese translations. Some story-specific words and names exceed the target vocabulary.
+
+After the Accident / Secrets of a Computer Company / A Scandal in Shanghai
+Catalogue metadata and original English summaries only. Full commercial Chinese texts are not bundled. Users may import their own text locally.
+
+Pinyin: pinyin-pro 3.29.5, MIT, see vendor/LICENSE-pinyin-pro.txt.
+Fonts: locally bundled subsets of Noto Serif CJK SC and Charis SIL. See fonts/LICENSE-Noto.txt and fonts/LICENSE-Charis.txt.
